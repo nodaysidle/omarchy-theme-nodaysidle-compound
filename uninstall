@@ -1,0 +1,12 @@
+#!/bin/bash
+# Removes the links made by install. Switch to another theme first.
+set -euo pipefail
+
+THEME_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+for plugin in "$THEME_SRC"/plugins/*/; do
+  rm -f "$HOME/.config/omarchy/plugins/$(basename "$plugin")"
+done
+rm -rf "$HOME/.local/share/icons/Omarchy-Compound"
+rm -f "$HOME/.config/omarchy/themes/nodaysidle-compound" "$HOME/.config/omarchy/hooks/theme-set.d/nodaysidle-compound"
+echo "Uninstalled nodaysidle Compound"

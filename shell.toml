@@ -1,0 +1,77 @@
+# Omarchy shell surfaces for nodaysidle Compound
+
+[bar]
+background       = "#0D0E12"
+background-alpha = 1.0
+text             = "#E9EAEE"
+active           = "#FFB000"
+scale-with-font  = true
+size-horizontal  = 30
+size-vertical    = 28
+
+[hyprland]
+active-border            = "#FFB000"
+active-border-foreground = "#FFB000"
+
+[controls]
+normal-color        = "#5D6170"
+normal-fill-alpha   = 0.06
+normal-border       = "#2A2D38"
+normal-border-width = 1
+normal-border-alpha = 0.60
+
+hover-cursor-color        = "#FFB000"
+hover-cursor-fill-alpha   = 0.18
+hover-cursor-border       = "#FFB000"
+hover-cursor-border-width = 1
+hover-cursor-border-alpha = 0.80
+
+focus-color        = "#FFB000"
+focus-fill-alpha   = 0.14
+focus-border       = "#FFB000"
+focus-border-width = 1
+focus-border-alpha = 0.85
+
+selected-color        = "#E9EAEE"
+selected-fill-alpha   = 0.22
+selected-border       = "#FFB000"
+selected-border-width = 1
+selected-border-alpha = 0.90
+
+pressed-fill-alpha   = 0.30
+selection-fill-alpha = 0.40
+
+[font]
+base-size = 11
+
+[popups]
+background       = "#0D0E12"
+background-alpha = 1.0
+text             = "#E9EAEE"
+border           = "#5D6170"
+border-alpha     = 0.70
+
+[tooltip]
+background       = "#090A0D"
+background-alpha = 1.0
+text             = "#FFB000"
+border           = "#2A2D38"
+border-alpha     = 0.80
+
+[notifications]
+background       = "#0D0E12"
+background-alpha = 1.0
+text             = "#E9EAEE"
+border           = "#FFB000"
+border-alpha     = 0.85
+urgency-low      = "#9A9EAB"
+urgency-normal   = "#FFD12E"
+urgency-critical = "#FF3333"
+
+[osd]
+background       = "#0D0E12"
+background-alpha = 1.0
+text             = "#E9EAEE"
+border           = "#2A2D38"
+border-alpha     = 0.70
+fill             = "#FFB000"

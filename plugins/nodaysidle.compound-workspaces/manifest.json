@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "nodaysidle.compound-workspaces",
+  "name": "Compound Workspaces",
+  "version": "1.0.0",
+  "author": "nodaysidle",
+  "license": "MIT",
+  "description": "Tyre compound rings for workspaces one to five",
+  "kinds": [
+    "bar-widget"
+  ],
+  "activation": "on-demand",
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Compound Workspaces",
+    "description": "Tyre compound rings for workspaces one to five",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "nodaysidle.compound-seconds",
+  "name": "Compound Seconds",
+  "version": "1.0.0",
+  "author": "nodaysidle",
+  "license": "MIT",
+  "description": "Ring and dot that sweeps the current minute",
+  "kinds": [
+    "bar-widget"
+  ],
+  "activation": "on-demand",
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Compound Seconds",
+    "description": "Ring and dot that sweeps the current minute",
+    "category": "Status",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}

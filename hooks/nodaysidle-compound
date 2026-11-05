@@ -1,0 +1,56 @@
+#!/bin/bash
+# Swaps the bar to the Compound widgets while this theme is active and restores
+# the previous workspaces widget and bar background afterwards.
+set -euo pipefail
+
+THEME="${1:-}"
+CONFIG="$HOME/.config/omarchy/shell.json"
+STATE="$HOME/.local/state/nodaysidle-compound"
+CURSOR="Omarchy-Compound"
+CURSOR_BIN="$HOME/.config/omarchy/plugins/taxin.cursor-style/bin/omarchy-cursor-set"
+COMPOUND_WIDGETS=(nodaysidle.compound-menu nodaysidle.compound-workspaces nodaysidle.compound-seconds nodaysidle.compound-telemetry)
+
+active() { jq -e '[.bar.layout[][]?.id] | index("nodaysidle.compound-workspaces")' "$CONFIG" >/dev/null; }
+
+set_cursor() {
+  if [[ -x $CURSOR_BIN ]]; then
+    "$CURSOR_BIN" "$CURSOR" >/dev/null
+  else
+    hyprctl setcursor "$CURSOR" 24 >/dev/null
+    gsettings set org.gnome.desktop.interface cursor-theme "$CURSOR" >/dev/null 2>&1 || true
+  fi
+}
+
+# Disabling omarchy.menu would take the launcher down too, so only its bar slot is dropped.
+# The shell keeps its own copy of the layout, so this has to happen before it is next saved.
+drop_stock_menu_button() {
+  local updated
+  updated=$(mktemp "$CONFIG.XXXXXX")
+  jq '.bar.layout.left |= map(select(.id != "omarchy.menu"))' "$CONFIG" >"$updated"
+  mv "$updated" "$CONFIG"
+  omarchy-shell shell reloadConfig >/dev/null
+}
+
+if [[ $THEME == "nodaysidle-compound" || $THEME == "Nodaysidle Compound" ]]; then
+  set_cursor
+  active && exit 0
+
+  workspaces=$(jq -r '[.bar.layout[][]?.id | select(endswith(".workspaces"))][0] // "omarchy.workspaces"' "$CONFIG")
+  mkdir -p "$STATE"
+  printf '%s\n' "$workspaces" >"$STATE/workspaces"
+  jq -r '.bar.background // "opaque"' "$CONFIG" >"$STATE/background"
+
+  omarchy-shell shell rescanPlugins >/dev/null 2>&1 || true
+  drop_stock_menu_button
+  omarchy plugin enable nodaysidle.compound-menu --section left --index 0
+  omarchy plugin enable nodaysidle.compound-workspaces --after "$workspaces"
+  omarchy plugin disable "$workspaces"
+  omarchy plugin enable nodaysidle.compound-seconds --section center --index 0
+  omarchy plugin enable nodaysidle.compound-telemetry --section right --index 0
+  omarchy bar background opaque
+elif active; then
+  omarchy bar put omarchy.menu --section left --index 0
+  omarchy plugin enable "$(cat "$STATE/workspaces")" --before nodaysidle.compound-workspaces
+  for widget in "${COMPOUND_WIDGETS[@]}"; do omarchy plugin disable "$widget"; done
+  omarchy bar background "$(cat "$STATE/background")"
+fi

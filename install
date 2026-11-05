@@ -1,0 +1,20 @@
+#!/bin/bash
+# Links the Compound theme, its bar widgets and its theme hook into Omarchy.
+set -euo pipefail
+
+THEME_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+THEMES="$HOME/.config/omarchy/themes"
+PLUGINS="$HOME/.config/omarchy/plugins"
+HOOKS="$HOME/.config/omarchy/hooks/theme-set.d"
+ICONS="$HOME/.local/share/icons"
+
+mkdir -p "$THEMES" "$PLUGINS" "$HOOKS" "$ICONS"
+ln -sfn "$THEME_SRC" "$THEMES/nodaysidle-compound"
+for plugin in "$THEME_SRC"/plugins/*/; do
+  ln -sfn "${plugin%/}" "$PLUGINS/$(basename "$plugin")"
+done
+rm -rf "$ICONS/Omarchy-Compound"
+cp -r "$THEME_SRC/cursors/Omarchy-Compound" "$ICONS/Omarchy-Compound"
+install -m 755 "$THEME_SRC/hooks/nodaysidle-compound" "$HOOKS/nodaysidle-compound"
+
+echo "Ready. Apply with: omarchy theme set nodaysidle-compound"

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "nodaysidle.compound-telemetry",
+  "name": "Compound Telemetry",
+  "version": "1.0.0",
+  "author": "nodaysidle",
+  "license": "MIT",
+  "description": "CPU temperature, uptime and Claude usage left",
+  "kinds": [
+    "bar-widget"
+  ],
+  "activation": "on-demand",
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Compound Telemetry",
+    "description": "CPU temperature, uptime and Claude usage left",
+    "category": "Status",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
