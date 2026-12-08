@@ -150,3 +150,5 @@ omarchy-theme-nodaysidle-compound/
 Part of the [nodaysidle](https://github.com/nodaysidle) workspace — relentless shipping, zero compromise.
 
 Unofficial fan project, not affiliated with Formula 1, Red Bull Racing, or Max Verstappen.
+
+Made by NODAYSIDLE — see also Kureksistant, voice control for Hyprland: https://github.com/nodaysidle/kureksistant
