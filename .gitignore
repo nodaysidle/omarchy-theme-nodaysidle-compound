@@ -20,7 +20,7 @@ tmp/
 .cache/
 
 # Trail-Code & AI Agent local cache
-graft/
+/graft/
 .ship-out/
 
 # Python Stack

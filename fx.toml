@@ -1,0 +1,11 @@
+# Afterburn-inspired visual effects for omarchy-theme-nodaysidle-compound
+rotate_speed = 100
+glow_range = 14
+glow_power = 3
+glow_alpha = "55"
+dim = 0.08
+cursor_fx = "phosphor"
+ember_style = "rise"
+ember_flare = "FFD12E"
+ember_ember = "FFB000"
+ember_rust = "43B02A"
