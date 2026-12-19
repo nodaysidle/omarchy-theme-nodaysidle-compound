@@ -94,7 +94,7 @@ BarWidget {
             font.family: "JetBrainsMono Nerd Font"
             font.pixelSize: 11
             font.bold: true
-            color: wsButton.focused ? "#0D0E12" : (wsButton.occupied ? wsButton.tyreColor : "#5D6170")
+            color: wsButton.focused ? "#0D0E12" : (wsButton.occupied ? wsButton.tyreColor : "#777C8E")
             renderType: Text.NativeRendering
           }
         }

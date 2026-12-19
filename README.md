@@ -27,7 +27,8 @@ Anchored in the carbon ground of F1 Telemetry Pro, with amber signal and the fiv
 | **Wet** | `#3D9BE0` | Workspace 5, lifted from the tyre blue so terminal text stays readable |
 | **Team Blue** | `#4781D7` | FUEL meter |
 | **Ink** | `#E9EAEE` | Typography (JetBrains Mono Nerd Font) |
-| **Slate** | `#5D6170` | Empty workspace rings, secondary metadata |
+| **Slate** | `#5D6170` | Empty workspace rings |
+| **Slate Dim** | `#777C8E` | Secondary metadata, dim text (AA 4.65:1) |
 
 ---
 

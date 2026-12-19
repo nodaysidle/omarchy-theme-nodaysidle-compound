@@ -8,7 +8,7 @@ W, H, FONT = 2560, 1440, "JetBrainsMono Nerd Font"
 AMBER = "#FFB000"
 SECTOR_COLORS = ("#FF3333", "#FFD12E", "#F0F0F0")
 STYLES = {
-    "carbon": {"ground": "#0D0E12", "grid": "#161820", "ink": "#E9EAEE", "dim": "#9A9EAB", "faint": "#5D6170", "cell": "#1C1F27", "line": 5},
+    "carbon": {"ground": "#0D0E12", "grid": "#161820", "ink": "#E9EAEE", "dim": "#9A9EAB", "faint": "#777C8E", "cell": "#1C1F27", "line": 5},
     "blue": {"ground": "#2A4F93", "grid": "#31599F", "ink": "#FFFFFF", "dim": "#D5E0F2", "faint": "#B4C6E4", "cell": "#3A63AB", "line": 8},
 }
 
